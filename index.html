@@ -1,1 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AK PRIME | LEAD GENERATOR</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <h2>AK PRIME</h2>
+    <p class="brand-sub">LEAD GENERATOR</p>
+    <nav>
+      <button class="nav-btn active" data-page="dashboard">Dashboard</button>
+      <button class="nav-btn" data-page="generator">Lead Generator</button>
+      <button class="nav-btn" data-page="leads">All Leads</button>
+      <button class="nav-btn" data-page="settings">Settings</button>
+    </nav>
+    <p class="sidebar-foot">AK PRIME GROUP</p>
+  </aside>
 
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="page-title">Dashboard</h1>
+        <p>Business Prospect Management System</p>
+      </div>
+      <button class="primary" id="export-top">Export CSV</button>
+    </header>
+
+    <section id="dashboard" class="page active">
+      <div class="stats">
+        <div class="stat"><span>Total Leads</span><strong id="total-count">0</strong></div>
+        <div class="stat"><span>New Leads</span><strong id="new-count">0</strong></div>
+        <div class="stat"><span>Contacted</span><strong id="contacted-count">0</strong></div>
+        <div class="stat"><span>Converted</span><strong id="converted-count">0</strong></div>
+      </div>
+      <div class="panel">
+        <h2>Recent Leads</h2>
+        <div id="recent-leads"></div>
+      </div>
+    </section>
+
+    <section id="generator" class="page">
+      <div class="panel">
+        <h2>Find Business Prospects</h2>
+        <p class="muted">Choose a business category and area to open a public web search.</p>
+        <div class="form-grid">
+          <label>City
+            <input id="city" value="Indore">
+          </label>
+          <label>Business Category
+            <input id="category" placeholder="e.g. Salon, Clinic, Hotel">
+          </label>
+          <label>Area
+            <input id="area" placeholder="e.g. Vijay Nagar">
+          </label>
+        </div>
+        <button class="primary" id="search-btn">Open Google Search</button>
+      </div>
+
+      <div class="panel">
+        <h2>Add a Lead</h2>
+        <form id="lead-form">
+          <div class="form-grid">
+            <label>Business Name *
+              <input id="business" required placeholder="Business name">
+            </label>
+            <label>Category
+              <input id="lead-category" placeholder="Salon / Clinic / Hotel">
+            </label>
+            <label>Area
+              <input id="lead-area" placeholder="Business area">
+            </label>
+            <label>Phone
+              <input id="phone" type="tel" placeholder="Phone number">
+            </label>
+            <label>Website
+              <input id="website" type="url" placeholder="https://example.com">
+            </label>
+            <label>Email
+              <input id="email" type="email" placeholder="Email address">
+            </label>
+            <label>Status
+              <select id="status">
+                <option>New</option>
+                <option>Contacted</option>
+                <option>Follow-up</option>
+                <option>Converted</option>
+                <option>Not Interested</option>
+              </select>
+            </label>
+            <label>Notes
+              <input id="notes" placeholder="Additional details">
+            </label>
+          </div>
+          <button class="primary" type="submit">Save Lead</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="leads" class="page">
+      <div class="panel">
+        <div class="toolbar">
+          <input id="lead-filter" placeholder="Search name, area, phone...">
+          <button class="secondary" id="import-btn">Import CSV</button>
+          <button class="primary" id="export-btn">Export CSV</button>
+          <input id="csv-file" type="file" accept=".csv,text/csv" hidden>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Business</th><th>Category</th><th>Area</th>
+                <th>Phone</th><th>Website</th><th>Status</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="lead-table"></tbody>
+          </table>
+        </div>
+        <p class="muted" id="lead-total">0 leads</p>
+      </div>
+    </section>
+
+    <section id="settings" class="page">
+      <div class="panel">
+        <h2>Data & Privacy</h2>
+        <p>Your leads are saved in this browser on this device.</p>
+        <p>Export CSV regularly as a backup. Clearing browser data may remove locally saved leads.</p>
+        <button class="danger" id="clear-data">Delete All Leads</button>
+      </div>
+    </section>
+
+    <footer>© 2026 AK PRIME GROUP · LEAD GENERATOR</footer>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
